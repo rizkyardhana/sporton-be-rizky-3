@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "start": "node dist/service.js",
-    "dev": "nodemon scr/service.ts",
+    "start": "node dist/server.js",
+    "dev": "nodemon scr/server.ts",
     "build": "tsc",
     "test": "echo \"Error: no test specified\" && exit 1"
   },

@@ -10,12 +10,19 @@ export const createProduct = async (
     const productData = req.body;
 
     if (req.file) {
-      productData.imageUrl = req.file.path;
+      // Store complete URL for easier frontend access
+      productData.imageUrl = `${req.protocol}://${req.get("host")}/${req.file.path}`;
     }
 
     const product = new Product(productData);
     await product.save();
-    res.status(201).json(product);
+
+    // Get all products with populated category
+    const products = await Product.find()
+      .populate("category")
+      .sort({ createdAt: -1 });
+
+    res.status(201).json(products);
   } catch (error) {
     res.status(500).json({ message: "Error creating product", error });
   }
@@ -58,7 +65,8 @@ export const updateProduct = async (
   try {
     const productData = req.body;
     if (req.file) {
-      productData.imageUrl = req.file.path;
+      // Store complete URL for easier frontend access
+      productData.imageUrl = `${req.protocol}://${req.get("host")}/${req.file.path}`;
     }
     const product = await Product.findByIdAndUpdate(
       req.params.id,
