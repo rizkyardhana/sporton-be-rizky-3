@@ -49,7 +49,7 @@ export const getProductById = async (
   try {
     const product = await Product.findById(req.params.id).populate("category");
     if (!product) {
-      res.status(400).json({ message: "Product not found" });
+      res.status(404).json({ message: "Product not found" });
       return;
     }
     res.status(200).json(product);
@@ -74,7 +74,7 @@ export const updateProduct = async (
       { new: true },
     );
     if (!product) {
-      res.status(400).json({ message: "Product not found" });
+      res.status(404).json({ message: "Product not found" });
       return;
     }
     res.status(200).json(product);
@@ -90,10 +90,10 @@ export const deleteProduct = async (
   try {
     const product = await Product.findByIdAndDelete(req.params.id);
     if (!product) {
-      res.status(400).json({ message: "Product not found" });
+      res.status(404).json({ message: "Product not found" });
       return;
     }
-    res.status(200).json({ message: "Product deleted succesfully" });
+    res.status(200).json({ message: "Product deleted successfully" });
   } catch (error) {
     res.status(500).json({ message: "Error deleting product", error });
   }

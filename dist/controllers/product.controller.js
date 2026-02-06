@@ -45,7 +45,7 @@ const getProductById = (req, res) => __awaiter(void 0, void 0, void 0, function*
     try {
         const product = yield product_models_1.default.findById(req.params.id).populate("category");
         if (!product) {
-            res.status(400).json({ message: "Product not found" });
+            res.status(404).json({ message: "Product not found" });
             return;
         }
         res.status(200).json(product);
@@ -63,7 +63,7 @@ const updateProduct = (req, res) => __awaiter(void 0, void 0, void 0, function* 
         }
         const product = yield product_models_1.default.findByIdAndUpdate(req.params.id, productData, { new: true });
         if (!product) {
-            res.status(400).json({ message: "Product not found" });
+            res.status(404).json({ message: "Product not found" });
             return;
         }
         res.status(200).json(product);
@@ -77,10 +77,10 @@ const deleteProduct = (req, res) => __awaiter(void 0, void 0, void 0, function* 
     try {
         const product = yield product_models_1.default.findByIdAndDelete(req.params.id);
         if (!product) {
-            res.status(400).json({ message: "Product not found" });
+            res.status(404).json({ message: "Product not found" });
             return;
         }
-        res.status(200).json({ message: "Product deleted succesfully" });
+        res.status(200).json({ message: "Product deleted successfully" });
     }
     catch (error) {
         res.status(500).json({ message: "Error deleting product", error });
